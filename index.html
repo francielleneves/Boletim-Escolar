@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultado Final do Estudante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+
+    <!-- Painel de entrada -->
+    <section class="painel">
+      <p class="rotulo">Sistema Educacional</p>
+      <h1>Qual foi a média final?</h1>
+      <p class="instrucao">
+        Informe a média do estudante (de <strong>0</strong> a <strong>10</strong>)
+        e o boletim exibirá a situação: reprovado, recuperação ou aprovado.
+      </p>
+
+      <form id="formMedia" autocomplete="off">
+        <div class="campo">
+          <label for="nome">Nome do estudante <span class="opcional">(opcional)</span></label>
+          <input type="text" id="nome" placeholder="Ex.: Maria Silva" maxlength="40">
+        </div>
+
+        <div class="campo">
+          <label for="media">Média final</label>
+          <input type="number" id="media" placeholder="0,0 a 10,0" step="0.1" min="0" max="10" required>
+        </div>
+
+        <p class="erro" id="mensagemErro" role="alert"></p>
+
+        <div class="acoes">
+          <button type="submit" class="botao botao-principal">Verificar situação</button>
+          <button type="button" class="botao botao-secundario" id="botaoLimpar">Limpar</button>
+        </div>
+      </form>
+
+      <!-- Legenda da regra de negócio -->
+      <ul class="legenda">
+        <li><span class="faixa faixa-reprovado"></span> menor que 5,0 &rarr; reprovado</li>
+        <li><span class="faixa faixa-recuperacao"></span> de 5,0 a 6,9 &rarr; recuperação</li>
+        <li><span class="faixa faixa-aprovado"></span> 7,0 ou mais &rarr; aprovado</li>
+      </ul>
+    </section>
+
+    <!-- Boletim -->
+    <section class="area-boletim" aria-live="polite">
+      <div class="boletim">
+        <header class="boletim-cabecalho">
+          <p class="boletim-escola">BOLETIM ESCOLAR</p>
+          <p class="boletim-ano" id="anoLetivo"></p>
+        </header>
+
+        <div class="boletim-corpo">
+          <div class="boletim-linha">
+            <span class="boletim-rotulo">Estudante</span>
+            <span class="boletim-valor" id="exibeNome">—</span>
+          </div>
+          <div class="boletim-linha">
+            <span class="boletim-rotulo">Média final</span>
+            <span class="boletim-valor boletim-nota" id="exibeMedia">—</span>
+          </div>
+          <div class="boletim-linha">
+            <span class="boletim-rotulo">Situação</span>
+            <span class="boletim-valor" id="exibeMensagem">aguardando média…</span>
+          </div>
+        </div>
+
+        <!-- Carimbo do resultado -->
+        <div class="carimbo" id="carimbo" hidden>
+          <span id="carimboTexto"></span>
+        </div>
+
+        <footer class="boletim-rodape">
+          <p>documento gerado automaticamente pelo sistema</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
